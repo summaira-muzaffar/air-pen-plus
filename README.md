@@ -1,31 +1,39 @@
-# Air Pen+ ✍️
-
-Draw on a wall with your fingertip using a webcam, a projector and your browser. No install, no backend, no build step.
-
-<!-- Add your demo here once you have it: -->
-<!-- ![Air Pen+ demo](assets/demo.gif) -->
+# Air Pen+
 
 ## What it does
 
-1. The webcam tracks your hand with [MediaPipe Hands](https://developers.google.com/mediapipe/solutions/vision/hand_landmarker).
+Draw on a wall with your fingertip using a webcam, a projector and your browser.
+
+- No install, no backend, no build step.
+- The webcam tracks your hand.
+- The browser draws a glowing line wherever your pinch point goes.
+- The projector shows the browser tab, so the wall becomes the canvas.
+
+## How it works, in 3 steps
+
+1. The webcam tracks your hand with MediaPipe Hands.
 2. The browser draws a glowing line wherever your pinch point goes.
 3. The projector shows the browser tab, so the wall becomes the canvas.
 
-## What's new in Air Pen+
+MediaPipe Hands is a ready made tool from Google that finds hand positions in a camera image.
+
+## What is new in Air Pen+
 
 Air Pen+ keeps the idea and the controls of [gprem09/air-pen](https://github.com/gprem09/air-pen) and adds:
 
-- **Pinch to draw.** Touch thumb and index finger together. No keyboard needed (Shift still works).
+- **Pinch to draw.** Touch thumb and index finger together. No keyboard needed. Shift still works.
 - **Projector calibration (press K).** Pinch and hold on 4 dots on the wall. A homography maps the camera view onto the projected image, so the line appears where your finger touches the wall instead of drifting with the camera angle.
+- A homography is a math mapping from one flat view to another.
 - **One Euro filter.** Smooths jitter when you move slowly and stays responsive when you move fast.
-- **Efficiency-minded rendering:**
+- A filter here means a small math step that steadies the line.
+- **Efficiency-minded rendering.**
   - Hand detection runs only when the camera delivers a new frame.
   - GPU delegate with CPU fallback, one hand tracked.
   - The glow is a quarter-resolution layer blurred by the browser (no `shadowBlur`).
   - Only the newest line segment is painted each frame, and near-duplicate points are skipped.
-- **Extras:** undo (also restores a cleared drawing), six colours, brush size, camera preview toggle, on-screen controls panel and a speed counter (press P).
+- **Extras.** Undo (also restores a cleared drawing), six colours, brush size, camera preview toggle, on-screen controls panel and a speed counter (press P).
 
-## Run it
+## How to run it
 
 You need Python (to serve the files locally) and Chrome or Edge on a desktop computer with a webcam.
 
@@ -35,16 +43,15 @@ cd air-pen-plus
 python3 -m http.server 8000      # on Windows: py -m http.server 8000
 ```
 
-Open <http://localhost:8000>, allow camera access, then send the tab to your projector and press `F` for fullscreen.
-
-If the default server fails on Windows, run `py serve.py` instead. It opens the app for you.
-
-The app loads MediaPipe from a CDN, so you need an internet connection the first time.
+- Open <http://localhost:8000>, allow camera access, then send the tab to your projector and press `F` for fullscreen.
+- If the default server fails on Windows, run `py serve.py` instead. It opens the app for you.
+- The app loads MediaPipe from a CDN, so you need an internet connection the first time.
+- A CDN is a server on the internet that delivers files to the browser.
 
 ## Controls
 
 | Key | Action |
-| --- | --- |
+|---|---|
 | Pinch | Draw (thumb + index finger together) |
 | `Shift` (hold) | Draw without pinching |
 | `Space` | Clear |
@@ -68,25 +75,22 @@ The app loads MediaPipe from a CDN, so you need an internet connection the first
 
 Recalibrate whenever you move the camera or the projector.
 
-## How it works
+## How it works, in detail
 
-- **Tracking:** MediaPipe returns 21 landmarks per hand. The pinch point is the midpoint of the thumb tip and index tip. A pinch is detected when their distance is small relative to hand size, with hysteresis so it doesn't flicker.
-- **Smoothing:** a One Euro filter on the pinch point.
-- **Calibration:** four camera-to-screen point pairs give a 3×3 homography, solved by Gaussian elimination in plain JavaScript.
-- **Rendering:** strokes are stored as normalised points, so they survive resizing and fullscreen. A sharp core layer and a low-resolution glow layer are drawn separately.
+- **Tracking.** MediaPipe returns 21 landmarks per hand. The pinch point is the midpoint of the thumb tip and index tip. A pinch is detected when their distance is small relative to hand size, with hysteresis so it doesn't flicker.
+- Hysteresis means it uses two different thresholds for starting and stopping, so it does not flicker on and off.
+- **Smoothing.** A One Euro filter on the pinch point.
+- **Calibration.** Four camera-to-screen point pairs give a 3x3 homography, solved by Gaussian elimination in plain JavaScript.
+- **Rendering.** Strokes are stored as normalised points, so they survive resizing and fullscreen. A sharp core layer and a low-resolution glow layer are drawn separately.
 
-## Performance
+## Results
 
-Press `P` to see fps, detection time and draw time. Measured on my machine:
+The original README has a performance table, but every number in it is still blank ("fill in"). No performance numbers are invented here.
 
-| Version | fps | detect (ms) | draw (ms) |
-| --- | --- | --- | --- |
-| air-pen (original) | _fill in_ | _fill in_ | _fill in_ |
-| Air Pen+ | _fill in_ | _fill in_ | _fill in_ |
+- Press `P` in the app to see fps, detection time and draw time.
+- No measured numbers were in the original README to report.
 
-_Machine and camera: fill in._
-
-## Limitations
+## Limits
 
 - One camera cannot sense depth. Calibration assumes your pinch point is on the wall surface. A hand held away from the wall appears shifted.
 - Calibration is invalid once the camera or projector moves.
