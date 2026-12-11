@@ -1,4 +1,12 @@
-# Air Pen+
+<div align="center">
+
+<h1>Air Pen+</h1>
+
+**Draw on a wall with your fingertip, using a webcam, a projector and your browser.**
+
+[What it does](#what-it-does) · [How it works](#how-it-works) · [How to run it](#how-to-run-it) · [Controls](#controls)
+
+</div>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7)](https://mediapipe.dev/)+
 
