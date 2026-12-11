@@ -1,5 +1,7 @@
 # Air Pen+
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript) [![MediaPipe](https://img.shields.io/badge/MediaPipe-0097A7)](https://mediapipe.dev/)+
+
 ## What it does
 
 Draw on a wall with your fingertip using a webcam, a projector and your browser.
@@ -8,6 +10,17 @@ Draw on a wall with your fingertip using a webcam, a projector and your browser.
 - The webcam tracks your hand.
 - The browser draws a glowing line wherever your pinch point goes.
 - The projector shows the browser tab, so the wall becomes the canvas.
+
+## How it works
+
+![Architecture](architecture.svg)
+
+- The webcam feeds video to the browser, in index.html.
+- MediaPipe Hands finds 21 landmarks on one hand, in script.js.
+- The pinch point is the midpoint of thumb tip and index tip, and pinching starts drawing.
+- A One Euro filter steadies the pinch point, so slow moves do not jitter.
+- Press K to calibrate to the projector, with 4 dots, using a homography in script.js.
+- The glowing line is drawn on a canvas in the browser, and the projector shows the tab on the wall.
 
 ## How it works, in 3 steps
 
